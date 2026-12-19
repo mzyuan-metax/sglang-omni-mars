@@ -1,0 +1,26 @@
+config_cls: DotsTTSPipelineConfig
+model_path: dots-studio/dots.tts-soar
+
+# The solver settings feed two consumers: the latent AR engine solves with
+# them, and preprocessing sizes its generation schedule from them.
+# SOAR requires an explicit solver step count for flow matching with CFG.
+shared:
+  - select:
+      stages: [preprocessing, latent_engine]
+    factory:
+      num_steps: 10
+      max_generate_length: 500
+
+stages:
+  latent_engine:
+    factory:
+      optimize: true
+    engine:
+      mem_fraction_static: 0.20
+      # Raise both limits together when the acoustic KV pools fit in device memory.
+      max_running_requests: 8
+      disable_cuda_graph: false
+      cuda_graph_max_bs: 8
+  vocoder:
+    factory:
+      optimize: true
