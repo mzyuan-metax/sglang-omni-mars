@@ -71,9 +71,17 @@ pip install --no-build-isolation .        # 或 python -m build --wheel
 
 ## 6. 验证状态
 
-- [ ] 真机探针：独立 venv 安装后 `import sglang_omni` + CLI 挂载核验（待做）
-- [ ] 生成循环 e2e：dummy/真实模型 `/v1/chat/completions` 或 `/v1/audio/speech`（待做）
+- [x] 真机探针：独立 venv（sglang-venv）`import sglang_omni`（0.3.0+sglang-omni0.3.0-hpcc3.10.2.6）
+  + sglang 1.0.0+mars + torch 2.13+mars 导入全绿 + `sgl-omni --help` CLI 挂载
+  （2026-12-25 runner env/cli 步 rc=0）。**环境链硬约束**：LD_LIBRARY_PATH 须含
+  `${HPCC_PATH}/htgpu_llvm/lib`（libhtomp.so；模型注册表导入链 fish_realtime→
+  streaming_cascade→speaker_transcription→torchaudio.compliance.kaldi 触发）。
+- [ ] 生成循环 e2e：真机无 sglang-omni 族模型（omni030-e2e-model 属 vllm-omni 系，
+  架构注册表不可解析——2026-12-25 serve 冒烟定界，非移植缺陷）；待取得族模型后
+  重跑 serve 冒烟 + /v1/chat/completions（runner serve 步已就绪，SG_OMNI_MODEL 注入）。
 - [ ] 单测：`pytest tests/ -m "not accelerator and not multi_gpu and not benchmark"`（待做）
+- 一键 runner：`bash mars/tests/run_all.sh`（env/CLI/serve 冒烟 + teardown 释放 GPU；
+  2026-12-25 真机终验 RESULT: ALL PASS，serve 记环境性 SKIP）。
 - 验证门禁参照 vllm-omni-mars 0.30 线 SOP：探针全绿 + 生成循环 e2e 通过。
 
 ## 7. 已知限制 / 边界
