@@ -7,11 +7,12 @@
 SGLang-Omni is a multi-stage serving runtime for omni, speech and TTS models:
 generation is decomposed into heterogeneous stages (preprocessing, encoders,
 autoregressive engine, talker, decoder, vocoder), with the runtime owning
-pipeline topology, stage lifecycles, inter-stage transport and an
-OpenAI-compatible service surface (multimodal chat, `/v1/audio/speech`,
-`/v1/audio/transcriptions`, `/v1/realtime`, ...), composing SGLang for
-high-performance autoregressive scheduling where applicable. This repository
-ports it to the Mars HTHPCC platform.
+pipeline topology, stage lifecycles and inter-stage transport.
+
+It exposes an OpenAI-compatible service surface (multimodal chat,
+`/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/realtime`, ...) and
+composes SGLang for high-performance autoregressive scheduling where
+applicable. This repository ports it to the Mars HTHPCC platform.
 
 > Upstream source: [sgl-project/sglang-omni](https://github.com/sgl-project/sglang-omni) (Apache-2.0).
 > Version line and release identifiers (incl. SDK version) live in
@@ -27,27 +28,27 @@ ports it to the Mars HTHPCC platform.
 ## 2. Features
 
 **Supported**:
-- Multi-stage omni/speech/TTS serving runtime (pipeline topology, stage
-  scheduling, inter-stage relay)
-- OpenAI-compatible API: multimodal chat, speech generation (batch/streaming/
-  voice clone), transcription, realtime conversation
-- Relay data plane: shared-memory / NCCL (via torch.distributed compat) /
-  CUDA IPC; NIXL and Mooncake backends as optional extra (`relay-cuda13`,
-  dormant when absent)
-- Pure-Python wheel (setuptools), offline-installable with the host
-  sglang-mars stack
-- Model families match upstream (Qwen3-Omni, Qwen3-TTS/ASR, MiniCPM-o,
-  Higgs Audio, MOSS-TTS, Fish Audio, MiniMax Music, Ming-Omni, ...;
-  per-model real-machine verification status in AGENTS.md)
+1. Multi-stage omni/speech/TTS serving runtime (pipeline topology, stage
+   scheduling, inter-stage relay);
+2. OpenAI-compatible API: multimodal chat, speech generation (batch/streaming/
+   voice clone), transcription, realtime conversation;
+3. Relay data plane: shared-memory / NCCL (via torch.distributed compat) /
+   CUDA IPC; NIXL and Mooncake backends as optional extra (`relay-cuda13`,
+   dormant when absent);
+4. Pure-Python wheel (setuptools), offline-installable with the host
+   sglang-mars stack;
+5. Model families match upstream (Qwen3-Omni, Qwen3-TTS/ASR, MiniCPM-o,
+   Higgs Audio, MOSS-TTS, Fish Audio, MiniMax Music, Ming-Omni, ...;
+   per-model real-machine verification status in AGENTS.md).
 
 **Not supported / known limitations**:
-- Apple Silicon (MLX/MPS) and the Voxt desktop component are out of scope
-  (removed from tree / not packaged)
-- NIXL / Mooncake relay transport not enabled (CUDA-13-only wheels,
-  platform-inapplicable)
-- Some dependency pins (flashinfer, torchaudio, torchcodec, ...) differ from
-  the Mars stack; affected model paths need per-model real-machine triage
-  (AGENTS.md §7)
+1. Apple Silicon (MLX/MPS) and the Voxt desktop component are out of scope
+   (removed from tree / not packaged);
+2. NIXL / Mooncake relay transport not enabled (CUDA-13-only wheels,
+   platform-inapplicable);
+3. Some dependency pins (flashinfer, torchaudio, torchcodec, ...) differ from
+   the Mars stack; affected model paths need per-model real-machine triage
+   (AGENTS.md §7).
 
 ## 3. Functionality
 
@@ -59,13 +60,13 @@ model-family registry with config resolution.
 [mars/reports/](mars/reports/), itemized in [AGENTS.md](AGENTS.md) §6,
 reproducible via [mars/tests/run_all.sh](mars/tests/run_all.sh)):
 
-- Service API (gate-probed surface): package import + version carrier and
-  CLI mount **2/2 = 100%**; the full endpoint matrix is pending-deep-dive
-  (⏳, excluded from denominator) because no sglang-omni-family model exists
-  on the real machine yet (serve-smoke bounding in
-  [mars/reports/service-api-coverage.md](mars/reports/service-api-coverage.md)).
-- Operators: not a separate category for this repo (runtime orchestrates
-  sglang engines; kernel coverage lives in the host sglang-mars stack).
+1. Service API (gate-probed surface): package import + version carrier and
+   CLI mount **2/2 = 100%**; the full endpoint matrix is pending-deep-dive
+   (⏳, excluded from denominator) because no sglang-omni-family model exists
+   on the real machine yet (serve-smoke bounding in
+   [mars/reports/service-api-coverage.md](mars/reports/service-api-coverage.md)).
+2. Operators: not a separate category for this repo (runtime orchestrates
+   sglang engines; kernel coverage lives in the host sglang-mars stack).
 
 ## 4. Prompt
 
@@ -109,10 +110,10 @@ vllm-omni-lineage models do not resolve (bounding documented in
 
 ## 8. Requirements
 
-- Hardware: Mars GPU (serve smoke; contract suite runs GPU-free)
-- Software floor: HTHPCC SDK ≥ 3.10.2.6; Python 3.12; host sglang-mars 1.0.0
-  (era match)
-- Key dependencies:
+1. Hardware: Mars GPU (serve smoke; contract suite runs GPU-free);
+2. Software floor: HTHPCC SDK ≥ 3.10.2.6; Python 3.12; host sglang-mars 1.0.0
+   (era match);
+3. Key dependencies:
 
 | Dependency | Version | Notes |
 |---|---|---|
@@ -125,9 +126,9 @@ in AGENTS.md §4–§5).
 
 ## 9. Release
 
-- Tag `v0.3.0` + GitHub Release (pure-Python wheel); Releases page:
-  https://github.com/mzyuan-metax/sglang-omni-mars/releases
-- License: Apache-2.0 (upstream sglang-omni).
+1. Tag `v0.3.0` + GitHub Release (pure-Python wheel); Releases page:
+   https://github.com/mzyuan-metax/sglang-omni-mars/releases;
+2. License: Apache-2.0 (upstream sglang-omni).
 
 ## Disclaimer
 
